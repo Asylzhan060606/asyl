@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Система бронирования отеля</title>
+    <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="container">
+    <div class="topbar">
+        <div class="brand">
+            <span class="brand-badge">H</span>
+            Лабораторная: Отель
+        </div>
+        <nav class="nav">
+            <a class="active" href="./">Главная</a>
+            <a href="rooms">Номера</a>
+            <a href="guests">Гости</a>
+            <a href="bookings">Бронирования</a>
+        </nav>
+    </div>
+
+    <section class="hero">
+        <div class="hero-card">
+            <span class="badge">Лабораторная</span>
+            <h1>Система бронирования отеля</h1>
+            <p>Управляйте номерами, гостями и бронированиями в едином интерфейсе. Быстрый ввод и понятная структура.</p>
+            <div class="stats">
+                <div class="stat">
+                    <span>Номера</span>
+                    <strong>Фонд</strong>
+                </div>
+                <div class="stat">
+                    <span>Гости</span>
+                    <strong>Реестр</strong>
+                </div>
+                <div class="stat">
+                    <span>Бронирования</span>
+                    <strong>График</strong>
+                </div>
+            </div>
+        </div>
+        <div class="hero-card">
+            <h2>Быстрая форма</h2>
+            <p>Простая отправка данных для лабораторной и проверки валидации.</p>
+            <form class="form-grid" method="post" action="data">
+                <input type="text" name="name" placeholder="Введите имя" required>
+                <input type="text" name="city" placeholder="Введите город" required>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </section>
+</div>
+<div class="footer">Лабораторная: Отель • Единый интерфейс для JSP страниц</div>
+</body>
+</html>

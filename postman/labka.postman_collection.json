@@ -1,0 +1,129 @@
+{
+  "info": {
+    "_postman_id": "2ba38c7f-333d-4d63-a3b3-87e8f1f8f1b5",
+    "name": "labka-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/actuator/health"
+      }
+    },
+    {
+      "name": "Index Hello World",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/index"
+      }
+    },
+    {
+      "name": "Index Specific Student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/index/specific"
+      }
+    },
+    {
+      "name": "Index Specific Manual JSON",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/index/specific/manual"
+      }
+    },
+    {
+      "name": "Index Specific POST Param",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/index/specific?name=Asyl"
+      }
+    },
+    {
+      "name": "Main Hello World",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/main"
+      }
+    },
+    {
+      "name": "Main Specific Student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/main/specific"
+      }
+    },
+    {
+      "name": "Main Special With RequestParam",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/main/special?name=Asyl"
+      }
+    },
+    {
+      "name": "Create Standard Room",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"number\": \"101\",\n  \"type\": \"Standard\",\n  \"capacity\": 2\n}"
+        },
+        "url": "{{baseUrl}}/api/rooms"
+      }
+    },
+    {
+      "name": "Create Guest",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Asyl User\",\n  \"phone\": \"+77001234567\",\n  \"email\": \"asyl@example.com\",\n  \"passportNumber\": \"AB123456\",\n  \"nationalId\": \"010101500000\",\n  \"address\": \"Almaty\"\n}"
+        },
+        "url": "{{baseUrl}}/api/guests"
+      }
+    },
+    {
+      "name": "Create Booking (Auto CheckOut)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomId\": 1,\n  \"guestIds\": [1],\n  \"checkIn\": \"2026-02-14\",\n  \"paidAmount\": 30000\n}"
+        },
+        "url": "{{baseUrl}}/api/bookings"
+      }
+    },
+    {
+      "name": "Get Bookings",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/bookings"
+      }
+    }
+  ]
+}

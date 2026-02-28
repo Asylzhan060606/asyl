@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hotel Booking System</title>
+    <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="container">
+    <div class="topbar">
+        <div class="brand">
+            <span class="brand-badge">H</span>
+            Laboratory: Hotel
+        </div>
+        <nav class="nav">
+            <a class="active" href="./">Home</a>
+            <a href="rooms">Rooms</a>
+            <a href="guests">Guests</a>
+            <a href="bookings">Bookings</a>
+        </nav>
+    </div>
+
+    <section class="hero">
+        <div class="hero-card">
+            <span class="badge">Web UI</span>
+            <h1>Hotel Booking System</h1>
+            <p>Manage rooms, guests and bookings from one browser interface.</p>
+            <div class="stats">
+                <div class="stat">
+                    <span>Rooms</span>
+                    <strong>Inventory</strong>
+                </div>
+                <div class="stat">
+                    <span>Guests</span>
+                    <strong>Registry</strong>
+                </div>
+                <div class="stat">
+                    <span>Bookings</span>
+                    <strong>Schedule</strong>
+                </div>
+            </div>
+        </div>
+        <div class="hero-card">
+            <h2>Quick Form</h2>
+            <p>Simple form that posts data to the /data servlet.</p>
+            <form class="form-grid" method="post" action="data">
+                <input type="text" name="name" placeholder="Enter name" required>
+                <input type="text" name="city" placeholder="Enter city" required>
+                <button type="submit">Send</button>
+            </form>
+        </div>
+    </section>
+</div>
+<div class="footer">Laboratory: Hotel</div>
+</body>
+</html>
