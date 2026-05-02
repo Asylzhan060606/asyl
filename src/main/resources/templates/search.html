@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{title.search}">Search</title>
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="topbar-wrap">
+    <div class="container topbar">
+        <div class="brand">
+            <img class="brand-logo" src="/assets/qonaq-logo.png" alt="Qonaq logo">
+            <div>
+                <div class="brand-name" th:text="#{app.name}">Qonaq</div>
+                <div class="brand-tag" th:text="#{app.tagline}">Hotel booking service</div>
+            </div>
+        </div>
+        <div class="topbar-tools">
+            <nav class="nav">
+                <a th:href="@{/home}" th:text="#{nav.home}">Home</a>
+                <a class="active" th:href="@{/search}" th:text="#{nav.search}">Search</a>
+                <a th:href="@{/profile}" th:text="#{nav.profile}">Profile</a>
+            </nav>
+            <form class="lang-switcher" method="get" th:action="@{/search}">
+                <label for="lang-search" th:text="#{lang.label}">Language</label>
+                <select id="lang-search" name="lang" onchange="this.form.submit()">
+                    <option value="ru" th:selected="${#locale.language == 'ru'}" th:text="#{lang.ru}">Русский</option>
+                    <option value="en" th:selected="${#locale.language == 'en'}" th:text="#{lang.en}">English</option>
+                </select>
+            </form>
+            <a class="profile-chip" th:href="@{/profile}" th:if="${currentUser != null}">
+                <span class="profile-chip-avatar" th:if="${currentUser.avatarUrl == null || currentUser.avatarUrl.isBlank()}" th:text="${currentUserInitials}">Q</span>
+                <img class="profile-chip-image" th:if="${currentUser.avatarUrl != null && !currentUser.avatarUrl.isBlank()}" th:src="${currentUser.avatarUrl}" alt="Profile avatar">
+                <span class="profile-chip-name" th:text="${currentUser.fullName != null && !currentUser.fullName.isBlank() ? currentUser.fullName : currentUser.username}">Profile</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<div class="container page-shell">
+    <div class="hero-banner">
+        <span th:text="#{search.hero}">Search</span>
+        <span th:text="#{search.heroLead}">Compare available rooms and prices.</span>
+    </div>
+
+    <form class="search-bar" th:action="@{/search}" method="get">
+        <div class="search-field">
+            <label th:text="#{form.destination}">Destination</label>
+            <input type="text" name="city" th:placeholder="#{form.destinationPlaceholder}"
+                   th:value="${criteria != null ? criteria.city : ''}">
+        </div>
+        <div class="search-field">
+            <label th:text="#{form.checkIn}">Check-in</label>
+            <input type="date" name="checkIn" required
+                   th:value="${criteria != null ? criteria.checkIn : ''}">
+        </div>
+        <div class="search-field">
+            <label th:text="#{form.checkOut}">Check-out</label>
+            <input type="date" name="checkOut" required
+                   th:value="${criteria != null ? criteria.checkOut : ''}">
+        </div>
+        <div class="search-field">
+            <label th:text="#{form.rooms}">Rooms</label>
+            <input type="number" name="rooms" min="1" value="1"
+                   th:value="${criteria != null ? criteria.rooms : 1}">
+        </div>
+        <div class="search-field">
+            <label th:text="#{form.adults}">Adults</label>
+            <input type="number" name="adults" min="1" value="2"
+                   th:value="${criteria != null ? criteria.adults : 2}">
+        </div>
+        <div class="search-field">
+            <label th:text="#{form.children}">Children</label>
+            <input type="number" name="children" min="0" value="0"
+                   th:value="${criteria != null ? criteria.children : 0}">
+        </div>
+        <div class="search-field">
+            <label>&nbsp;</label>
+            <button type="submit" th:text="#{search.find}">Find offers</button>
+        </div>
+    </form>
+
+    <div th:if="${error}" class="alert" th:text="${error}"></div>
+
+    <section class="grid">
+        <div class="card">
+            <div class="card-head">
+                <h3 th:text="#{search.available}">Available offers</h3>
+                <span class="status-chip" th:if="${offers != null and !#lists.isEmpty(offers)}" th:text="${#lists.size(offers) + ' ' + #messages.msg('search.option')}">0 option</span>
+            </div>
+            <div class="offer-grid">
+                <article class="offer-card" th:each="offer : ${offers}">
+                    <div class="offer-main">
+                        <div class="offer-media">
+                            <img th:src="${offer.imageUrl != null ? offer.imageUrl : 'https://images.unsplash.com/photo-1501117716987-c8e1ecb210e9?auto=format&fit=crop&w=900&q=80'}"
+                                 alt="Hotel image">
+                        </div>
+                        <div class="offer-details">
+                            <h4 th:text="${offer.hotelName}">Hotel Name</h4>
+                            <p th:text="${offer.city + ', ' + offer.country}">City, Country</p>
+                            <div class="offer-meta">
+                                <span th:text="${offer.roomType}">STANDARD</span>
+                                <span th:text="${offer.capacityPerRoom + ' ' + #messages.msg('search.guestsPerRoom')}">2 guests / room</span>
+                                <span th:text="${offer.availableRooms + ' ' + #messages.msg('search.roomsLeft')}">5 rooms left</span>
+                            </div>
+                        </div>
+                        <div class="offer-price">
+                            <div class="price-label" th:text="#{search.total}">Stay price</div>
+                            <div class="price-value" th:text="${offer.total}">0</div>
+                            <div class="price-sub" th:text="${offer.nights + ' ' + #messages.msg('search.nights')}">2 nights</div>
+                        </div>
+                    </div>
+                    <div class="price-breakdown">
+                        <div>
+                            <span th:text="#{search.base}">Base price</span>
+                            <strong th:text="${offer.subtotal}">0</strong>
+                        </div>
+                        <div>
+                            <span th:text="#{search.taxes}">Taxes</span>
+                            <strong th:text="${offer.taxes}">0</strong>
+                        </div>
+                        <div>
+                            <span th:text="#{search.fees}">Service fee</span>
+                            <strong th:text="${offer.fees}">0</strong>
+                        </div>
+                    </div>
+                    <div class="offer-actions">
+                        <a class="button-secondary" th:href="@{/hotels/{id}(id=${offer.hotelId})}" th:text="#{search.hotelReview}">Hotel review</a>
+                        <a class="button-secondary"
+                           th:href="@{/book(hotelId=${offer.hotelId}, roomType=${offer.roomType},
+                                    checkIn=${criteria.checkIn}, checkOut=${criteria.checkOut},
+                                    rooms=${criteria.rooms}, adults=${criteria.adults}, children=${criteria.children})}"
+                           th:text="#{search.bookNow}">
+                            Book now
+                        </a>
+                    </div>
+                </article>
+                <div th:if="${offers == null || #lists.isEmpty(offers)}" class="empty-state" th:text="#{search.empty}">
+                    No offers found.
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

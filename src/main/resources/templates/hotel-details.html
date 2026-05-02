@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${hotel.name}">Hotel details</title>
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="topbar-wrap">
+    <div class="container topbar">
+        <div class="brand">
+            <img class="brand-logo" src="/assets/qonaq-logo.png" alt="Qonaq logo">
+            <div>
+                <div class="brand-name" th:text="#{app.name}">Qonaq</div>
+                <div class="brand-tag" th:text="#{app.tagline}">Hotel booking service</div>
+            </div>
+        </div>
+        <div class="topbar-tools">
+            <nav class="nav">
+                <a th:href="@{/home}" th:text="#{nav.home}">Home</a>
+                <a th:href="@{/search}" th:text="#{nav.search}">Search</a>
+                <a class="active" th:href="@{/hotels/{id}(id=${hotel.id})}" th:text="#{nav.hotel}">Hotel</a>
+                <a th:href="@{/profile}" th:text="#{nav.profile}">Profile</a>
+            </nav>
+            <form class="lang-switcher" method="get" th:action="@{/hotels/{id}(id=${hotel.id})}">
+                <label for="lang-hotel" th:text="#{lang.label}">Language</label>
+                <select id="lang-hotel" name="lang" onchange="this.form.submit()">
+                    <option value="ru" th:selected="${#locale.language == 'ru'}" th:text="#{lang.ru}">Русский</option>
+                    <option value="en" th:selected="${#locale.language == 'en'}" th:text="#{lang.en}">English</option>
+                </select>
+            </form>
+            <a class="profile-chip" th:href="@{/profile}" th:if="${currentUser != null}">
+                <span class="profile-chip-avatar" th:if="${currentUser.avatarUrl == null || currentUser.avatarUrl.isBlank()}" th:text="${currentUserInitials}">Q</span>
+                <img class="profile-chip-image" th:if="${currentUser.avatarUrl != null && !currentUser.avatarUrl.isBlank()}" th:src="${currentUser.avatarUrl}" alt="Profile avatar">
+                <span class="profile-chip-name" th:text="${currentUser.fullName != null && !currentUser.fullName.isBlank() ? currentUser.fullName : currentUser.username}">Profile</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="container page-shell">
+    <section class="hotel-detail-hero">
+        <div class="hotel-detail-main">
+            <span class="badge" th:text="#{hotel.reviewBadge}">Hotel review</span>
+            <h1 th:text="${hotel.name}">Hotel name</h1>
+            <p class="page-lead" th:text="${content.overview}">Overview</p>
+            <div class="hotel-detail-meta">
+                <span th:text="${hotel.city + ', ' + hotel.country}">Location</span>
+                <span th:text="${content.atmosphere}">Atmosphere</span>
+            </div>
+            <div class="hero-actions">
+                <a class="button-secondary" th:href="@{/search(city=${hotel.city})}" th:text="#{hotel.cityOffers}">Offers in this city</a>
+                <a class="button-secondary" th:href="@{/home}" th:text="#{hotel.backHome}">Back to home</a>
+            </div>
+        </div>
+        <div class="hotel-detail-cover">
+            <img th:src="${hotel.imageUrl}" th:alt="${hotel.name}">
+        </div>
+    </section>
+
+    <section class="hotel-detail-grid">
+        <div class="card">
+            <div class="card-head">
+                <h3 th:text="#{hotel.gallery}">Gallery</h3>
+                <span class="status-chip" th:text="#{hotel.metaViews}">Multiple views</span>
+            </div>
+            <div class="hotel-gallery">
+                <img th:each="image : ${content.gallery}" th:src="${image}" alt="Hotel gallery image">
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <h3 th:text="#{hotel.highlights}">Key highlights</h3>
+                <span class="status-chip" th:text="#{hotel.metaOverview}">Overview</span>
+            </div>
+            <div class="hotel-highlights">
+                <div class="hotel-highlight" th:each="item : ${content.highlights}">
+                    <span class="auth-side-dot"></span>
+                    <strong th:text="${item}">Highlight</strong>
+                </div>
+            </div>
+            <div class="hotel-note" th:text="#{hotel.note}">
+                This page gives a general overview of the hotel.
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{title.profile}">Profile</title>
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="topbar-wrap">
+    <div class="container topbar">
+        <div class="brand">
+            <img class="brand-logo" src="/assets/qonaq-logo.png" alt="Qonaq logo">
+            <div>
+                <div class="brand-name" th:text="#{app.name}">Qonaq</div>
+                <div class="brand-tag" th:text="#{app.tagline}">Hotel booking service</div>
+            </div>
+        </div>
+        <div class="topbar-tools">
+            <nav class="nav">
+                <a th:href="@{/home}" th:text="#{nav.home}">Home</a>
+                <a th:href="@{/search}" th:text="#{nav.search}">Search</a>
+                <a class="active" th:href="@{/profile}" th:text="#{nav.profile}">Profile</a>
+            </nav>
+            <form class="lang-switcher" method="get" th:action="@{/profile}">
+                <label for="lang-profile" th:text="#{lang.label}">Language</label>
+                <select id="lang-profile" name="lang" onchange="this.form.submit()">
+                    <option value="ru" th:selected="${#locale.language == 'ru'}" th:text="#{lang.ru}">Русский</option>
+                    <option value="en" th:selected="${#locale.language == 'en'}" th:text="#{lang.en}">English</option>
+                </select>
+            </form>
+            <a class="profile-chip profile-chip-active" th:href="@{/profile}" th:if="${currentUser != null}">
+                <span class="profile-chip-avatar" th:if="${currentUser.avatarUrl == null || currentUser.avatarUrl.isBlank()}" th:text="${currentUserInitials}">Q</span>
+                <img class="profile-chip-image" th:if="${currentUser.avatarUrl != null && !currentUser.avatarUrl.isBlank()}" th:src="${currentUser.avatarUrl}" alt="Profile avatar">
+                <span class="profile-chip-name" th:text="${currentUser.fullName != null && !currentUser.fullName.isBlank() ? currentUser.fullName : currentUser.username}">Profile</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<div class="container page-shell">
+    <div class="hero-banner">
+        <span th:text="#{profile.hero}">Account</span>
+        <span th:text="#{profile.heroLead}">Review your personal data.</span>
+    </div>
+
+    <section class="profile-layout">
+        <div class="profile-sidebar card">
+            <div class="profile-avatar-wrap">
+                <div class="profile-avatar-fallback" th:if="${profileUser.avatarUrl == null || profileUser.avatarUrl.isBlank()}" th:text="${currentUserInitials}">Q</div>
+                <img class="profile-avatar-image" th:if="${profileUser.avatarUrl != null && !profileUser.avatarUrl.isBlank()}" th:src="${profileUser.avatarUrl}" alt="Profile avatar">
+            </div>
+            <h1 th:text="${profileUser.fullName != null && !profileUser.fullName.isBlank() ? profileUser.fullName : profileUser.username}">User profile</h1>
+            <p class="page-lead" th:text="${profileUser.username}">user</p>
+            <p class="auth-status success" th:if="${param.updated}" th:text="#{profile.updated}">Profile updated.</p>
+            <p class="auth-status success" th:if="${param.passwordChanged}" th:text="#{profile.passwordChanged}">Password changed.</p>
+            <p class="auth-status success" th:if="${passwordCodeSent}" th:text="#{profile.passwordCodeSent}">Password code sent.</p>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <span th:text="#{profile.status}">Profile status</span>
+                    <strong th:text="#{profile.statusValue}">Active</strong>
+                </div>
+                <div class="metric-card">
+                    <span th:text="#{profile.security}">Security</span>
+                    <strong th:text="#{profile.securityValue}">Protected session</strong>
+                </div>
+            </div>
+            <div class="profile-readonly">
+                <div class="profile-readonly-item">
+                    <span th:text="#{profile.emailLabel}">Email</span>
+                    <strong th:text="${profileUser.email != null ? profileUser.email : '-'}">user@example.com</strong>
+                </div>
+                <div class="profile-readonly-item">
+                    <span th:text="#{profile.phoneLabel}">Phone</span>
+                    <strong th:text="${profileUser.phone != null ? profileUser.phone : '-'}">77001234567</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-editor card">
+            <div class="card-head">
+                <div>
+                    <h3 th:text="#{profile.editTitle}">Edit profile</h3>
+                    <div class="field-note" th:text="#{profile.editLead}">Update your full name and avatar.</div>
+                </div>
+                <span class="status-chip" th:text="#{nav.profile}">Profile</span>
+            </div>
+
+            <form class="profile-form" method="post" enctype="multipart/form-data" th:action="@{/profile}" th:object="${profileForm}">
+                <label class="auth-field">
+                    <span th:text="#{register.fullName}">Full name</span>
+                    <input type="text" th:field="*{fullName}" th:placeholder="#{register.fullName}">
+                    <small th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" class="alert"></small>
+                </label>
+
+                <label class="auth-field">
+                    <span th:text="#{profile.avatarUpload}">Upload avatar</span>
+                    <input type="file" name="avatarFile" accept="image/png,image/jpeg,image/webp,image/gif">
+                    <small th:text="#{profile.avatarHelp}">Upload JPG, PNG, WEBP, or GIF. Max 5 MB.</small>
+                </label>
+
+                <p class="alert" th:if="${#fields.hasGlobalErrors()}" th:each="err : ${#fields.globalErrors()}" th:text="${err}">Update error</p>
+
+                <div class="profile-preview" th:if="${profileUser.avatarUrl != null && !profileUser.avatarUrl.isBlank()}">
+                    <span th:text="#{profile.currentAvatar}">Current avatar</span>
+                    <img th:src="${profileUser.avatarUrl}" alt="Avatar preview">
+                </div>
+
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" th:text="#{profile.save}">Save</button>
+            </form>
+
+            <div class="card-head" style="margin-top: 24px;">
+                <div>
+                    <h3 th:text="#{profile.passwordTitle}">Change password</h3>
+                    <div class="field-note" th:text="#{profile.passwordLead}">Send a code to your email and confirm the new password.</div>
+                </div>
+                <span class="status-chip" th:text="#{profile.security}">Security</span>
+            </div>
+
+            <p class="alert" th:if="${passwordError}" th:text="${passwordError}">Password error</p>
+
+            <form class="profile-form" method="post" th:action="@{/profile/password/request}" th:object="${passwordChangeForm}">
+                <label class="auth-field">
+                    <span th:text="#{profile.oldPassword}">Current password</span>
+                    <input type="password" th:field="*{oldPassword}" th:placeholder="#{profile.oldPassword}" required>
+                </label>
+
+                <label class="auth-field">
+                    <span th:text="#{profile.newPassword}">New password</span>
+                    <input type="password" th:field="*{newPassword}" th:placeholder="#{profile.newPassword}" required>
+                </label>
+
+                <label class="auth-field">
+                    <span th:text="#{profile.confirmPassword}">Confirm password</span>
+                    <input type="password" th:field="*{confirmPassword}" th:placeholder="#{profile.confirmPassword}" required>
+                </label>
+
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" th:text="#{profile.sendPasswordCode}">Send code</button>
+            </form>
+
+            <form class="profile-form" method="post" th:action="@{/profile/password/confirm}" th:object="${passwordChangeForm}" style="margin-top: 16px;">
+                <input type="hidden" th:field="*{oldPassword}">
+                <input type="hidden" th:field="*{newPassword}">
+                <input type="hidden" th:field="*{confirmPassword}">
+                <label class="auth-field">
+                    <span th:text="#{profile.passwordCode}">Email code</span>
+                    <input type="text" th:field="*{code}" th:placeholder="#{profile.passwordCodePlaceholder}" required>
+                    <small th:text="#{profile.passwordCodeHelp}">Enter the code sent to your email to apply the new password.</small>
+                </label>
+
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" th:text="#{profile.confirmPasswordChange}">Confirm password change</button>
+            </form>
+
+            <div class="hero-actions">
+                <a class="button-secondary" th:href="@{/home}" th:text="#{profile.backHome}">Back to home</a>
+                <a class="button-secondary" th:href="@{/search}" th:text="#{profile.viewOffers}">View offers</a>
+            </div>
+
+            <form class="form-grid" method="post" th:action="@{/logout}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" th:text="#{common.logout}">Logout</button>
+            </form>
+        </div>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{title.login}">Login</title>
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="topbar-wrap">
+    <div class="container topbar">
+        <div class="brand">
+            <img class="brand-logo" src="/assets/qonaq-logo.png" alt="Qonaq logo">
+            <div>
+                <div class="brand-name" th:text="#{app.name}">Qonaq</div>
+                <div class="brand-tag" th:text="#{app.tagline}">Hotel booking service</div>
+            </div>
+        </div>
+        <div class="topbar-tools">
+            <nav class="nav">
+                <a class="active" th:href="@{/login}" th:text="#{nav.login}">Login</a>
+                <a th:href="@{/register}" th:text="#{nav.register}">Register</a>
+            </nav>
+            <form class="lang-switcher" method="get" th:action="@{/login}">
+                <label for="lang-login" th:text="#{lang.label}">Language</label>
+                <select id="lang-login" name="lang" onchange="this.form.submit()">
+                    <option value="ru" th:selected="${#locale.language == 'ru'}" th:text="#{lang.ru}">Русский</option>
+                    <option value="en" th:selected="${#locale.language == 'en'}" th:text="#{lang.en}">English</option>
+                </select>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main class="container page-shell">
+    <section class="auth-layout">
+        <div class="auth-card auth-card-main">
+            <div class="auth-card-head">
+                <span class="badge" th:text="#{login.badge}">Login</span>
+                <span class="status-chip" th:text="#{login.secure}">Secure session</span>
+            </div>
+            <h1 th:text="#{login.heading}">Sign in to Qonaq</h1>
+            <p class="page-lead" th:text="#{login.lead}">Access your account and continue booking.</p>
+
+            <div class="auth-status-list">
+                <p th:if="${param.logout}" class="alert" th:text="#{login.logout}">Signed out.</p>
+                <p th:if="${param.error}" class="alert" th:text="#{login.error}">Invalid credentials.</p>
+                <p th:if="${param.registered}" class="auth-status success" th:text="#{login.registered}">Registered.</p>
+                <p th:if="${param.verified}" class="auth-status success" th:text="#{login.verified}">Verified.</p>
+            </div>
+
+            <form class="auth-form" method="post" th:action="@{/login}">
+                <label class="auth-field">
+                    <span th:text="#{login.username}">Login</span>
+                    <input type="text" name="username" th:placeholder="#{login.usernameHelp}" required>
+                    <small th:text="#{login.usernameHelp}">Enter your email or phone number</small>
+                </label>
+
+                <label class="auth-field">
+                    <span th:text="#{login.password}">Password</span>
+                    <input type="password" name="password" th:placeholder="#{login.password}" required>
+                    <small th:text="#{login.passwordHelp}">Your password is verified securely</small>
+                </label>
+
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="auth-submit" type="submit" th:text="#{login.submit}">Sign in</button>
+            </form>
+
+            <div class="auth-bottom">
+                <div class="auth-help">
+                    <strong th:text="#{login.noAccount}">No account yet?</strong>
+                    <span th:text="#{login.noAccountLead}">Create a new profile.</span>
+                </div>
+                <a class="button-secondary" th:href="@{/register}" th:text="#{nav.register}">Register</a>
+            </div>
+        </div>
+
+        <div class="auth-card auth-card-side">
+            <div class="auth-side-top">
+                <div>
+                    <span class="badge" th:text="#{login.advantage}">Advantage</span>
+                    <h2 th:text="#{login.why}">Why Qonaq is convenient</h2>
+                </div>
+                <img class="auth-side-logo" src="/assets/qonaq-logo.png" alt="Qonaq ornament">
+            </div>
+
+            <div class="auth-benefits">
+                <article class="auth-benefit">
+                    <span class="auth-side-dot"></span>
+                    <div>
+                        <strong th:text="#{login.why1}">Fast access</strong>
+                        <small th:text="#{login.why1Text}">One form to enter your account.</small>
+                    </div>
+                </article>
+                <article class="auth-benefit">
+                    <span class="auth-side-dot"></span>
+                    <div>
+                        <strong th:text="#{login.why2}">Security</strong>
+                        <small th:text="#{login.why2Text}">Session is protected.</small>
+                    </div>
+                </article>
+                <article class="auth-benefit">
+                    <span class="auth-side-dot"></span>
+                    <div>
+                        <strong th:text="#{login.why3}">Quick navigation</strong>
+                        <small th:text="#{login.why3Text}">Go straight to search.</small>
+                    </div>
+                </article>
+            </div>
+
+            <div class="auth-side-panel">
+                <div class="auth-side-metric">
+                    <span th:text="#{login.method}">Login method</span>
+                    <strong th:text="#{login.methodValue}">Email / Phone</strong>
+                </div>
+                <div class="auth-side-metric">
+                    <span th:text="#{login.access}">Availability</span>
+                    <strong th:text="#{login.accessValue}">24/7 service</strong>
+                </div>
+                <div class="auth-side-metric">
+                    <span th:text="#{login.searchMetric}">Search</span>
+                    <strong th:text="#{login.searchMetricValue}">Multiple offers</strong>
+                </div>
+                <div class="auth-side-metric">
+                    <span th:text="#{login.bookingMetric}">Booking</span>
+                    <strong th:text="#{login.bookingMetricValue}">Step by step</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

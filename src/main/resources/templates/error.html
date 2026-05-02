@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{title.error}">Error</title>
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="topbar-wrap">
+    <div class="container topbar">
+        <div class="brand">
+            <img class="brand-logo" src="/assets/qonaq-logo.png" alt="Qonaq logo">
+            <div>
+                <div class="brand-name" th:text="#{app.name}">Qonaq</div>
+                <div class="brand-tag" th:text="#{app.tagline}">Hotel booking service</div>
+            </div>
+        </div>
+        <div class="topbar-tools">
+            <nav class="nav">
+                <a th:href="@{/home}" th:text="#{nav.home}">Home</a>
+                <a th:href="@{/search}" th:text="#{nav.search}">Search</a>
+                <a th:href="@{/profile}" th:text="#{nav.profile}">Profile</a>
+            </nav>
+            <form class="lang-switcher" method="get" th:action="@{/error}">
+                <label for="lang-error" th:text="#{lang.label}">Language</label>
+                <select id="lang-error" name="lang" onchange="this.form.submit()">
+                    <option value="ru" th:selected="${#locale.language == 'ru'}" th:text="#{lang.ru}">Русский</option>
+                    <option value="en" th:selected="${#locale.language == 'en'}" th:text="#{lang.en}">English</option>
+                </select>
+            </form>
+        </div>
+    </div>
+</header>
+
+<div class="container page-shell">
+    <div class="hero-banner">
+        <span th:text="#{error.hero}">Error</span>
+        <span th:text="#{error.heroLead}">An unexpected problem occurred while processing your request.</span>
+    </div>
+
+    <section class="grid">
+        <div class="card">
+            <h3 th:text="#{error.infoTitle}">Error details</h3>
+            <div class="summary">
+                <div class="summary-row">
+                    <span th:text="#{error.status}">Status</span>
+                    <strong th:text="${status}">500</strong>
+                </div>
+                <div class="summary-row" th:if="${path}">
+                    <span th:text="#{error.path}">Path</span>
+                    <strong th:text="${path}">/path</strong>
+                </div>
+                <div class="summary-row">
+                    <span th:text="#{error.message}">Message</span>
+                    <strong th:text="${message}">Unexpected error</strong>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <h3 th:text="#{error.nextTitle}">What to do</h3>
+            <p th:text="#{error.nextText}">Return to search and try again. If the problem persists, check server logs.</p>
+            <div class="actions">
+                <a class="button-secondary" th:href="@{/search}" th:text="#{error.back}">Back to search</a>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

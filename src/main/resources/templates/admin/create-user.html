@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="kk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Пайдаланушы қосу</title>
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="topbar-wrap">
+    <div class="container topbar">
+        <div class="brand">
+            <img class="brand-logo" src="/assets/qonaq-logo.png" alt="Qonaq logo">
+            <div>
+                <div class="brand-name">Qonaq</div>
+                <div class="brand-tag">Әкімші панелі</div>
+            </div>
+        </div>
+        <nav class="nav">
+            <a th:href="@{/home}">Басты бет</a>
+            <a class="active" th:href="@{/admin/users}">Пайдаланушылар</a>
+            <a th:href="@{/profile}">Профиль</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container page-shell">
+    <div class="hero-banner">
+        <span>Әкімші</span>
+        Жаңа пайдаланушыны қолмен қосу формасы.
+    </div>
+
+    <section class="hero">
+        <div class="hero-card">
+            <span class="badge">Қосу</span>
+            <h1>Жаңа пайдаланушы</h1>
+            <form class="form-grid" method="post" th:action="@{/admin/users/create}" th:object="${form}">
+                <label>
+                    Аты-жөні
+                    <input type="text" th:field="*{fullName}" placeholder="Аты-жөні">
+                </label>
+                <small th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" class="alert"></small>
+
+                <label>
+                    Email
+                    <input type="email" th:field="*{email}" placeholder="email@example.com">
+                </label>
+                <small th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="alert"></small>
+
+                <label>
+                    Телефон
+                    <input type="text" th:field="*{phone}" placeholder="+7 700 000 0000">
+                </label>
+                <small th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" class="alert"></small>
+
+                <label>
+                    Рөл
+                    <select th:field="*{role}">
+                        <option value="USER">USER</option>
+                        <option value="ADMIN">ADMIN</option>
+                    </select>
+                </label>
+                <small th:if="${#fields.hasErrors('role')}" th:errors="*{role}" class="alert"></small>
+
+                <label>
+                    Құпиясөз
+                    <input type="password" th:field="*{password}" placeholder="Құпиясөз">
+                </label>
+                <small th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="alert"></small>
+
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit">Қосу</button>
+            </form>
+        </div>
+        <div class="hero-card">
+            <span class="badge">Ескерту</span>
+            <h2>Кіру идентификаторы</h2>
+            <p>Пайдаланушы email немесе телефон арқылы кіре алады. Кемінде біреуі міндетті.</p>
+        </div>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{title.register}">Register</title>
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="topbar-wrap">
+    <div class="container topbar">
+        <div class="brand">
+            <img class="brand-logo" src="/assets/qonaq-logo.png" alt="Qonaq logo">
+            <div>
+                <div class="brand-name" th:text="#{app.name}">Qonaq</div>
+                <div class="brand-tag" th:text="#{app.tagline}">Hotel booking service</div>
+            </div>
+        </div>
+        <div class="topbar-tools">
+            <nav class="nav">
+                <a th:href="@{/login}" th:text="#{nav.login}">Login</a>
+                <a class="active" th:href="@{/register}" th:text="#{nav.register}">Register</a>
+            </nav>
+            <form class="lang-switcher" method="get" th:action="@{/register}">
+                <label for="lang-register" th:text="#{lang.label}">Language</label>
+                <select id="lang-register" name="lang" onchange="this.form.submit()">
+                    <option value="ru" th:selected="${#locale.language == 'ru'}" th:text="#{lang.ru}">Русский</option>
+                    <option value="en" th:selected="${#locale.language == 'en'}" th:text="#{lang.en}">English</option>
+                </select>
+            </form>
+        </div>
+    </div>
+</header>
+
+<div class="container page-shell">
+    <div class="hero-banner">
+        <span th:text="#{register.hero}">New account</span>
+        <span th:text="#{register.heroLead}">Create a profile and start using the service.</span>
+    </div>
+    <section class="hero">
+        <div class="hero-card">
+            <span class="badge" th:text="#{register.badge}">Register</span>
+            <h1 th:text="#{register.heading}">Create account</h1>
+            <p class="page-lead" th:text="#{register.lead}">Fill in the main details to register.</p>
+            <form class="form-grid" method="post" th:action="@{/register}" th:object="${form}">
+                <input type="text" th:field="*{fullName}" th:placeholder="#{register.fullName}" required>
+                <small th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" class="alert"></small>
+
+                <input type="email" th:field="*{email}" th:placeholder="#{register.email}" required>
+                <small th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="alert"></small>
+
+                <input type="text" th:field="*{phone}" th:placeholder="#{register.phone}">
+                <small th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" class="alert"></small>
+
+                <input type="password" th:field="*{password}" th:placeholder="#{register.password}" required>
+                <small th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="alert"></small>
+
+                <input type="password" th:field="*{confirmPassword}" th:placeholder="#{register.confirmPassword}" required>
+                <small th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" class="alert"></small>
+
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" th:text="#{register.submit}">Register</button>
+            </form>
+            <p><span th:text="#{register.haveAccount}">Already registered?</span> <a th:href="@{/login}" th:text="#{register.loginLink}">Sign in</a></p>
+        </div>
+        <div class="hero-card">
+            <span class="badge" th:text="#{register.infoBadge}">Important</span>
+            <h2 th:text="#{register.infoTitle}">One account, multiple options</h2>
+            <p th:text="#{register.infoLead}">You can sign in by email or phone.</p>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <span th:text="#{register.metricPassword}">Minimum</span>
+                    <strong th:text="#{register.metricPasswordValue}">Password 6+ chars</strong>
+                </div>
+                <div class="metric-card">
+                    <span th:text="#{register.metricVerify}">Verification</span>
+                    <strong th:text="#{register.metricVerifyValue}">Email code</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

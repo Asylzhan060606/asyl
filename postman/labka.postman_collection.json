@@ -8,6 +8,14 @@
     {
       "key": "baseUrl",
       "value": "http://localhost:8080"
+    },
+    {
+      "key": "testEmail",
+      "value": "your_email@gmail.com"
+    },
+    {
+      "key": "verifyCode",
+      "value": "123456"
     }
   ],
   "item": [
@@ -17,6 +25,156 @@
         "method": "GET",
         "url": "{{baseUrl}}/actuator/health"
       }
+    },
+    {
+      "name": "Lab 10 - Email Notifications",
+      "item": [
+        {
+          "name": "Email Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/email/status"
+          }
+        },
+        {
+          "name": "Email Send",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"{{testEmail}}\",\n  \"subject\": \"Lab 10 test\",\n  \"text\": \"Postman arqyly test email.\"\n}"
+            },
+            "url": "{{baseUrl}}/email/send"
+          }
+        },
+        {
+          "name": "Register With Verification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Postman User\",\n  \"email\": \"{{testEmail}}\",\n  \"phone\": \"77001234567\",\n  \"password\": \"qwerty12\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Verify Email Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"code\": \"{{verifyCode}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/verify"
+          }
+        },
+        {
+          "name": "Resend Verification Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/resend-code"
+          }
+        },
+        {
+          "name": "Login After Verification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{testEmail}}\",\n  \"password\": \"qwerty12\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lab 11 - Auth & Users (MVP)",
+      "item": [
+        {
+          "name": "Auth Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Asyl User\",\n  \"email\": \"asyl@example.com\",\n  \"phone\": \"77001234567\",\n  \"password\": \"qwerty12\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Auth Login (session)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"asyl@example.com\",\n  \"password\": \"qwerty12\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Users - List",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Users - By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/1"
+          }
+        }
+      ]
     },
     {
       "name": "Index Hello World",

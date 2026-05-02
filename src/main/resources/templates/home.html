@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{title.home}">Home</title>
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="topbar-wrap">
+    <div class="container topbar">
+        <div class="brand">
+            <img class="brand-logo" src="/assets/qonaq-logo.png" alt="Qonaq logo">
+            <div>
+                <div class="brand-name" th:text="#{app.name}">Qonaq</div>
+                <div class="brand-tag" th:text="#{app.tagline}">Hotel booking service</div>
+            </div>
+        </div>
+        <div class="topbar-tools">
+            <nav class="nav">
+                <a class="active" th:href="@{/home}" th:text="#{nav.home}">Home</a>
+                <a th:href="@{/search}" th:text="#{nav.search}">Search</a>
+                <a th:href="@{/profile}" th:text="#{nav.profile}">Profile</a>
+            </nav>
+            <form class="lang-switcher" method="get" th:action="@{/home}">
+                <label for="lang-home" th:text="#{lang.label}">Language</label>
+                <select id="lang-home" name="lang" onchange="this.form.submit()">
+                    <option value="ru" th:selected="${#locale.language == 'ru'}" th:text="#{lang.ru}">Русский</option>
+                    <option value="en" th:selected="${#locale.language == 'en'}" th:text="#{lang.en}">English</option>
+                </select>
+            </form>
+            <a class="profile-chip" th:href="@{/profile}" th:if="${currentUser != null}">
+                <span class="profile-chip-avatar" th:if="${currentUser.avatarUrl == null || currentUser.avatarUrl.isBlank()}" th:text="${currentUserInitials}">Q</span>
+                <img class="profile-chip-image" th:if="${currentUser.avatarUrl != null && !currentUser.avatarUrl.isBlank()}" th:src="${currentUser.avatarUrl}" alt="Profile avatar">
+                <span class="profile-chip-name" th:text="${currentUser.fullName != null && !currentUser.fullName.isBlank() ? currentUser.fullName : currentUser.username}">Profile</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="container page-shell">
+    <section class="home-hero">
+        <div class="hero-card hero-card-primary">
+            <span class="badge" th:text="#{home.badge}">Qonaq</span>
+            <h1 th:text="#{home.heading}">Find hotels quickly and book with ease.</h1>
+            <p class="page-lead" th:text="#{home.lead}">Compare offers by city, dates, and guest count.</p>
+            <div class="hero-user">
+                <span th:text="#{home.user}">Signed in user</span>
+                <strong th:text="${username}">user</strong>
+            </div>
+            <div class="hero-actions">
+                <a class="button-secondary" th:href="@{/search}" th:text="#{home.search}">Search hotels</a>
+                <a class="button-secondary" th:href="@{/profile}" th:text="#{home.openProfile}">Open profile</a>
+            </div>
+            <div class="hero-kpis">
+                <div class="metric-card">
+                    <span th:text="#{home.kpi.service}">Service</span>
+                    <strong th:text="#{home.kpi.serviceValue}">Available 24/7</strong>
+                </div>
+                <div class="metric-card">
+                    <span th:text="#{home.kpi.destinations}">Destinations</span>
+                    <strong th:text="#{home.kpi.destinationsValue}">12 countries</strong>
+                </div>
+                <div class="metric-card">
+                    <span th:text="#{home.kpi.platform}">Platform</span>
+                    <strong th:text="#{home.kpi.platformValue}">Fast search</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-card hero-search-card">
+            <div class="search-card-head">
+                <span class="status-chip" th:text="#{home.searchBadge}">Search</span>
+                <p th:text="#{home.searchLead}">Fill in the main parameters and open offers right away.</p>
+            </div>
+
+            <form class="search-form-stack" th:action="@{/search}" method="get">
+                <div class="search-form-grid">
+                    <div class="search-field search-field-wide">
+                        <label th:text="#{form.destination}">Destination</label>
+                        <input type="text" name="city" th:placeholder="#{form.destinationPlaceholder}">
+                    </div>
+                    <div class="search-field">
+                        <label th:text="#{form.checkIn}">Check-in</label>
+                        <input type="date" name="checkIn" required>
+                    </div>
+                    <div class="search-field">
+                        <label th:text="#{form.checkOut}">Check-out</label>
+                        <input type="date" name="checkOut" required>
+                    </div>
+                    <div class="search-field">
+                        <label th:text="#{form.rooms}">Rooms</label>
+                        <input type="number" name="rooms" min="1" value="1">
+                    </div>
+                    <div class="search-field">
+                        <label th:text="#{form.adults}">Adults</label>
+                        <input type="number" name="adults" min="1" value="2">
+                    </div>
+                    <div class="search-field">
+                        <label th:text="#{form.children}">Children</label>
+                        <input type="number" name="children" min="0" value="0">
+                    </div>
+                </div>
+                <button class="search-submit" type="submit" th:text="#{home.searchButton}">Start search</button>
+            </form>
+
+            <div class="search-note-row">
+                <div class="mini-stat">
+                    <span th:text="#{home.choice}">Choice</span>
+                    <strong th:text="#{home.choiceValue}">City and dates</strong>
+                </div>
+                <div class="mini-stat">
+                    <span th:text="#{home.result}">Result</span>
+                    <strong th:text="#{home.resultValue}">Ready offers</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-strip">
+        <article class="feature-card">
+            <span class="badge">1</span>
+            <h3 th:text="#{home.feature1.title}">Fast search</h3>
+            <p th:text="#{home.feature1.text}">You can compare several offers at once.</p>
+        </article>
+        <article class="feature-card">
+            <span class="badge">2</span>
+            <h3 th:text="#{home.feature2.title}">Simple booking</h3>
+            <p th:text="#{home.feature2.text}">Step-by-step booking form.</p>
+        </article>
+        <article class="feature-card">
+            <span class="badge">3</span>
+            <h3 th:text="#{home.feature3.title}">Secure account</h3>
+            <p th:text="#{home.feature3.text}">Profile and user data in one place.</p>
+        </article>
+    </section>
+
+    <section class="grid">
+        <div class="card">
+            <div class="card-head">
+                <div>
+                    <h3 th:text="#{home.popular}">Popular hotels</h3>
+                    <div class="field-note" th:text="#{home.popularLead}">Curated offers by city and country.</div>
+                </div>
+                <a class="button-secondary" th:href="@{/search}" th:text="#{home.allOffers}">All offers</a>
+            </div>
+            <div class="hotel-showcase">
+                <article class="hotel-showcase-card" th:each="hotel : ${hotels}">
+                    <div class="hotel-showcase-media">
+                        <img th:src="${hotel.imageUrl != null ? hotel.imageUrl : 'https://images.unsplash.com/photo-1501117716987-c8e1ecb210e9?auto=format&fit=crop&w=900&q=80'}"
+                             alt="Hotel image">
+                    </div>
+                    <div class="hotel-showcase-body">
+                        <div class="hotel-showcase-top">
+                            <h4 th:text="${hotel.name}">Hotel Name</h4>
+                            <span class="hotel-pill" th:text="${hotel.country}">Country</span>
+                        </div>
+                        <p th:text="${hotel.city + ', ' + hotel.country}">City, Country</p>
+                        <div class="hotel-showcase-meta">
+                            <span th:text="#{home.location}">Great location</span>
+                            <span th:text="#{home.fastBooking}">Fast booking</span>
+                        </div>
+                        <div class="hotel-actions">
+                            <a class="button-secondary" th:href="@{/hotels/{id}(id=${hotel.id})}" th:text="#{home.review}">Open review</a>
+                            <a class="button-secondary" th:href="@{/search(city=${hotel.city})}" th:text="#{home.openOffers}">Open offers</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

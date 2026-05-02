@@ -2,6 +2,50 @@
 
 Spring Boot REST microservice with JSON API, Postman collection, and Docker/VPS deploy flow.
 
+## Lab 11 (Business Logic + MVP)
+Report: `docs/Lab11_BusinessLogic_MVP.md`
+
+## Lab 10 (Email Notifications)
+Report: `docs/Lab10_Email_Notifications.md`
+
+### Email setup
+
+Email is optional by default. If SMTP is not configured, registration still works and the account is auto-activated.
+
+To enable real email sending in PowerShell:
+
+```powershell
+$env:APP_MAIL_ENABLED="true"
+$env:MAIL_USERNAME="your_email@gmail.com"
+$env:MAIL_PASSWORD="your_gmail_app_password"
+$env:MAIL_FROM="your_email@gmail.com"
+```
+
+Or copy `.env.labka.ps1.example` to `.env.labka.ps1`, fill in your values, and start with:
+
+```powershell
+.\run-labka.ps1
+```
+
+Optional strict mode:
+
+```powershell
+$env:APP_MAIL_FAIL_FAST="true"
+```
+
+Check current mail status:
+
+```text
+GET /email/status
+```
+
+Expected status when everything is ready:
+- `mailEnabled=true`
+- `deliveryStatus=ready`
+- `usernameConfigured=true`
+- `passwordConfigured=true`
+- `fromConfigured=true`
+
 ## Added Integration: `controller` + `dto` (without breaking existing structure)
 
 New packages:
@@ -140,7 +184,7 @@ Core dependencies used:
 - `org.springframework.boot:spring-boot-starter-validation`
 - `org.projectlombok:lombok`
 
-## application.properties check
+## PostgreSQL configuration
 
 Current config:
 
@@ -148,4 +192,18 @@ Current config:
 spring.application.name=labka
 server.port=8080
 management.endpoints.web.exposure.include=health,info
+spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/labka}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME:labka}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD:labka123}
+spring.datasource.driver-class-name=org.postgresql.Driver
 ```
+
+## Run with PostgreSQL (Docker)
+
+```bash
+docker compose up -d --build
+```
+
+This starts:
+- `labka-postgres` on `localhost:5432`
+- `labka-service` on `localhost:8080`
